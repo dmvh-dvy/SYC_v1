@@ -1,0 +1,35 @@
+using Microsoft.EntityFrameworkCore;
+using SYC.App.Components;
+using SYC.Data.EF;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+var services = builder.Services;
+
+services.AddDbContext<AppDbContext>();
+
+
+services.AddRazorComponents()
+    .AddInteractiveServerComponents();
+
+var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    // create scope with connection to db
+    var context = scope.ServiceProvider.GetService<AppDbContext>();
+    // if any changes are detected, migrate to db
+    context?.Database.Migrate();
+    // make sure close connection to db with dispose
+    scope.Dispose();
+}
+
+
+app.UseAntiforgery();
+
+app.MapStaticAssets();
+app.MapRazorComponents<App>()
+    .AddInteractiveServerRenderMode();
+
+app.Run();

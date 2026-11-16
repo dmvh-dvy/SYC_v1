@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SYC.Data/SYC.Data.csproj" />
+  <Project Path="SYC/SYC.App.csproj" />
+</Solution>
