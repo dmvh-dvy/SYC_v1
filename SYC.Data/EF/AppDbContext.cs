@@ -29,7 +29,7 @@ namespace SYC.Data.EF
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder.UseLazyLoadingProxies();
-                optionsBuilder.UseNpgsql("NpgsqlConnectionString", builder =>
+                optionsBuilder.UseNpgsql(GetConnectionString(), builder =>
                 {
                     builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
                 });
@@ -38,5 +38,8 @@ namespace SYC.Data.EF
 
             base.OnConfiguring(optionsBuilder);
         }
+
+        //TO CHECK: why use interpolation in string and why static method ??
+        private static string GetConnectionString() => $"User ID=DMVHDEV;Password=V8#GykKUmSg94=ep;Host=psql.dmvh.corp;Port=5432;Database=SYC_DB;Pooling=true;CommandTimeout=300;ApplicationName=SYC_APP";
     }
 }

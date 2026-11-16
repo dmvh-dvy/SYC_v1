@@ -1,4 +1,6 @@
 ﻿
+using System.ComponentModel.DataAnnotations;
+
 namespace SYC.Data.Models
 {
     public class TimeEntry
@@ -9,6 +11,7 @@ namespace SYC.Data.Models
         /// More info about DateTime:
         // https://learn.microsoft.com/en-us/dotnet/standard/datetime/choosing-between-datetime
 
+        [Key]
         public Guid Id { get; set; }
         public DateTimeOffset StartDate { get; set; }
         public DateTimeOffset EndDate { get; set; }
