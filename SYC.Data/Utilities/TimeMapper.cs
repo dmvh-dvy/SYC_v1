@@ -5,7 +5,7 @@ namespace SYC.Data.Utilities
 {
     public static class TimeMapper
     {
-        public static async Task<TimeEntry> MapDtoToTimeEntryAsync(TimeEntryDto dto)
+        public static async Task<TimeEntry> ToEntityAsync(this TimeEntryDto dto)
         {
             return new TimeEntry
             {
@@ -16,7 +16,7 @@ namespace SYC.Data.Utilities
             };
         }
 
-        public static async Task<TimeEntryDto> MapTimeEntryToDtoAsync(TimeEntry entry)
+        public static async Task<TimeEntryDto> ToDtoAsync(this TimeEntry entry)
         {
             return new TimeEntryDto
             {
@@ -27,13 +27,13 @@ namespace SYC.Data.Utilities
             };
         }
 
-        public static async Task<IReadOnlyList<TimeEntryDto>> MapTimeEntriesToDtoListAsync(IReadOnlyList<TimeEntry> timeEntries)
+        public static async Task<IReadOnlyList<TimeEntryDto>> MapTimeEntriesToDtoListAsync(this IReadOnlyList<TimeEntry> timeEntries)
         {
             var dtoList = new List<TimeEntryDto>();
 
             for (int i = 0; i < timeEntries.Count; i++)
             {
-                var dto = await MapTimeEntryToDtoAsync(timeEntries[i]);
+                var dto = await timeEntries[i].ToDtoAsync();
                 dtoList.Add(dto);
             }
 

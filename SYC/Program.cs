@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using SYC.App.Components;
 using SYC.Data.EF;
+using SYC.Data.Repositories;
+using SYC.Data.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +21,8 @@ services.AddDbContext<AppDbContext>(options =>
     options.UseSnakeCaseNamingConvention();
 });
 
-
+services.AddScoped(typeof(ITimeRepo), typeof(TimeRepo));
+services.AddScoped(typeof(ITimeService), typeof(TimeService));
 
 services.AddRazorComponents()
     .AddInteractiveServerComponents();

@@ -15,5 +15,9 @@ namespace SYC.Data.Models
         public Guid Id { get; set; }
         public DateTimeOffset StartDate { get; set; }
         public DateTimeOffset EndDate { get; set; }
+        /// <summary>
+        /// Reflecting the time interval between start - and enddate
+        /// </summary>
+        public TimeSpan Duration { get; set; }
     }
 }
