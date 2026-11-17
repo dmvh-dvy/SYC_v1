@@ -7,7 +7,18 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 var services = builder.Services;
 
-services.AddDbContext<AppDbContext>();
+var conn = builder.Configuration.GetConnectionString("DefaultConnection");
+
+services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseLazyLoadingProxies();
+    options.UseNpgsql(conn, builder =>
+    {
+        builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
+    });
+    options.UseSnakeCaseNamingConvention();
+});
+
 
 
 services.AddRazorComponents()

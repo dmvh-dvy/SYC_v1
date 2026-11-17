@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
 using SYC.Data.Models;
 
 namespace SYC.Data.EF
@@ -16,6 +17,8 @@ namespace SYC.Data.EF
 
     public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
+        private readonly IConfigurationManager _configurationManager = default!;
+
         public DbSet<TimeEntry> TimeEntries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -23,23 +26,5 @@ namespace SYC.Data.EF
             base.OnModelCreating(modelBuilder);
             modelBuilder.HasPostgresExtension("uuid-ossp");
         }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseLazyLoadingProxies();
-                optionsBuilder.UseNpgsql(GetConnectionString(), builder =>
-                {
-                    builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
-                });
-                optionsBuilder.UseSnakeCaseNamingConvention();
-            }
-
-            base.OnConfiguring(optionsBuilder);
-        }
-
-        //TO CHECK: why use interpolation in string and why static method ??
-        private static string GetConnectionString() => $"User ID=DMVHDEV;Password=V8#GykKUmSg94=ep;Host=psql.dmvh.corp;Port=5432;Database=SYC_DB;Pooling=true;CommandTimeout=300;ApplicationName=SYC_APP";
     }
 }
