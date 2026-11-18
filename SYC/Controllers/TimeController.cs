@@ -10,12 +10,14 @@ namespace SYC.App.Controllers
     // TODO: add Authorization
     public class TimeController(ITimeService _service) : ControllerBase
     {
-        public async Task<IReadOnlyList<TimeEntryDto>> LoadAllTimeEntriesAsync()
+        [HttpGet]
+        public async Task<IReadOnlyList<TimeEntryDto>> LoadAll()
         {
             return await _service.GetTimeEntriesAsync();
         }
 
-        public async Task RegisterTimeEntryAsync(TimeEntryDto dto)
+        [HttpPost]
+        public async Task Register([FromBody] TimeEntryDto dto)
         {
             await _service.RegisterTimeEntryAsync(dto);
         }

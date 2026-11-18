@@ -11,7 +11,7 @@ var services = builder.Services;
 
 var conn = builder.Configuration.GetConnectionString("DefaultConnection");
 
-services.AddDbContext<AppDbContext>(options =>
+services.AddDbContextFactory<AppDbContext>(options =>
 {
     options.UseLazyLoadingProxies();
     options.UseNpgsql(conn, builder =>
@@ -23,6 +23,9 @@ services.AddDbContext<AppDbContext>(options =>
 
 services.AddScoped(typeof(ITimeRepo), typeof(TimeRepo));
 services.AddScoped(typeof(ITimeService), typeof(TimeService));
+
+services.AddValidation();
+services.AddControllers();
 
 services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -39,10 +42,10 @@ using (var scope = app.Services.CreateScope())
     scope.Dispose();
 }
 
-
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapControllers();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

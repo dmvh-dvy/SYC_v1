@@ -320,17 +320,41 @@ tr:hover {
 }
 
 .time-track-panel {
-    margin: 50px;
-    padding: 20px;
+    margin: 50px 50px;
+    padding: 50px 20px;
     width: 90%;
     outline: 2px solid #3391ff;
 }
 
-.time-track-view {
-    margin: 25px 700px 25px 700px;
-    outline: 10px solid #3391ff;
-    font-size: 2.5rem;
+.time-track-panel-container {
+    display: flex;
+    flex-direction: row;
 }
+
+.time-track-mode {
+    align-items: flex-start;
+}
+
+.time-track-mode-view {
+    flex-basis: 90%;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+
+.track-method-button {
+    background-color: #6c757d;
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    margin: 15px 2px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+}
+
 
 .time-track-button {
     background-color: #6c757d;

@@ -1,0 +1,52 @@
+﻿@page "/time-tracker"
+<h1>Track page</h1>
+
+
+<div class="time-track-panel">
+    <div class="time-track-panel-container" @key="Model.Id">
+        
+        <div class="time-track-mode">
+            <button class="track-method-button" @onclick="SwitchTrackMethod">@_methodButtonLabel</button>
+        </div>
+
+        
+            <div class="time-track-mode-view">
+
+                @if (_isAutoTracked)
+                {
+                    <label>@_stopWatchValue</label>
+                    <button class="time-track-button" @onclick="StopWatch">@_trackButtonLabel</button>
+                }
+                else
+                {
+                    <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryDto">
+                            <label>Start Date</label>
+                            <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Model.StartDate" />
+                           
+                            <label>End Date</label>
+                            <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Model.EndDate" />
+
+                        <button class="form-submit" type="submit">Register</button>
+
+                    </EditForm>
+                }
+
+            </div>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <td>Start Time</td>
+            <td>End Time</td>
+            <td>Duration</td>
+        </tr>
+    </thead>
+    <tr>
+        <td>00:00</td>
+        <td>00:00</td>
+        <td>00:00</td>
+    </tr>
+</table>
+

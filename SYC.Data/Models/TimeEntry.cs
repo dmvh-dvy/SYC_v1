@@ -1,4 +1,5 @@
 ﻿
+using SYC.Data.Validation;
 using System.ComponentModel.DataAnnotations;
 
 namespace SYC.Data.Models
@@ -13,8 +14,11 @@ namespace SYC.Data.Models
 
         [Key]
         public Guid Id { get; set; }
-        public DateTimeOffset StartDate { get; set; }
-        public DateTimeOffset EndDate { get; set; }
+        [Required]
+        public DateTime StartDate { get; set; }
+        [Required]
+        [EndDateValidator]
+        public DateTime EndDate { get; set; }
         /// <summary>
         /// Reflecting the time interval between start - and enddate
         /// </summary>
