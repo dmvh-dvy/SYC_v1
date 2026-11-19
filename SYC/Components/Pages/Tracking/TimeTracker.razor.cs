@@ -24,15 +24,6 @@ namespace SYC.App.Components.Pages.Tracking
             await base.OnInitializedAsync();
         }
 
-        protected async override Task OnParametersSetAsync()
-        {
-            // checks if certain parameters are changed
-            // if changed, this component will be rendered
-            // => TO DO:
-            // create separate component for table overview
-            // when new entry, only refreshed table
-        }
-
         /// <summary>
         /// depending on selected track method, will set text label on button
         /// </summary>
@@ -64,8 +55,8 @@ namespace SYC.App.Components.Pages.Tracking
         private async Task SetNewTimeEntry()
         {
             Model = new TimeEntryDto();
-            Model.StartDate = DateTime.Now;
-            Model.EndDate = DateTime.Now.AddHours(1);
+            Model.StartDate = DateTime.UtcNow;
+            Model.EndDate = DateTime.UtcNow.AddHours(1);
         }
        
         /// <summary>
@@ -82,7 +73,7 @@ namespace SYC.App.Components.Pages.Tracking
                 if (!_isTracking)
                 {
                     _isTracking = true;
-                    Model.StartDate = DateTime.Now;
+                    Model.StartDate = DateTime.UtcNow;
                 }
                 else
                 {
@@ -91,9 +82,8 @@ namespace SYC.App.Components.Pages.Tracking
                     // gather all time entry (start date, end date, duration) 
                     // and register to db
                     _isTracking = false;
-                    Model.EndDate = DateTime.Now;
+                    Model.EndDate = DateTime.UtcNow;
                     Model.Duration = _stopWatchValue;
-                    //await RegisterTimeEntry(Model);
                 }
 
                 // change text label on action button depending on time tracking state

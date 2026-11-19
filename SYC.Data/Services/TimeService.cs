@@ -30,7 +30,7 @@ namespace SYC.Data.Services
 
         private async Task<TimeSpan> CalculateDurationAsync(TimeEntryDto dto)
         {
-            return dto.EndDate.Date - dto.StartDate.Date;
+            return dto.EndDate!.Value - dto.StartDate;
         }
     }
 }

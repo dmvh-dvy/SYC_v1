@@ -20,11 +20,13 @@
                 else
                 {
                     <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryDto">
-                            <label>Start Date</label>
-                            <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Model.StartDate" />
-                           
-                            <label>End Date</label>
-                            <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Model.EndDate" />
+                        <label>Start Date</label>
+                        <InputDate Type="InputDateType.DateTimeLocal"
+                                   @bind-Value="Model.StartDate" />
+
+                        <label>End Date</label>
+                        <InputDate Type="InputDateType.DateTimeLocal"
+                                   @bind-Value="Model.EndDate" />
 
                         <button class="form-submit" type="submit">Register</button>
 

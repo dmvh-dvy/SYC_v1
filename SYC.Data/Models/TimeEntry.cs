@@ -12,16 +12,12 @@ namespace SYC.Data.Models
         /// More info about DateTime:
         // https://learn.microsoft.com/en-us/dotnet/standard/datetime/choosing-between-datetime
 
-        [Key]
-        public Guid Id { get; set; }
-        [Required]
-        public DateTime StartDate { get; set; }
-        [Required]
-        [EndDateValidator]
-        public DateTime EndDate { get; set; }
+        [Key] public Guid Id { get; set; }
+        public required DateTime StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
         /// <summary>
         /// Reflecting the time interval between start - and enddate
         /// </summary>
-        public TimeSpan Duration { get; set; }
+        public TimeSpan? Duration { get; set; }
     }
 }
