@@ -21,12 +21,16 @@
                 {
                     <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryDto">
                         <label>Start Date</label>
-                        <InputDate Type="InputDateType.DateTimeLocal"
-                                   @bind-Value="Model.StartDate" />
+                        <InputDate Type="InputDateType.Date"
+                                   @bind-Value="_startDate" />
+                    <InputDate Type="InputDateType.Time"
+                               @bind-Value="_startTime" />
 
                         <label>End Date</label>
-                        <InputDate Type="InputDateType.DateTimeLocal"
-                                   @bind-Value="Model.EndDate" />
+                    <InputDate Type="InputDateType.Date"
+                                   @bind-Value="_endDate" />
+                    <InputDate Type="InputDateType.Time"
+                               @bind-Value="_endTime" />
 
                         <button class="form-submit" type="submit">Register</button>
 

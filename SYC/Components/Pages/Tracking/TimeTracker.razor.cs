@@ -2,17 +2,28 @@ using Microsoft.AspNetCore.Components;
 using SYC.Data.DTOs;
 
 namespace SYC.App.Components.Pages.Tracking
-
 {
     public partial class TimeTracker
     {
         private HttpClient _http = new HttpClient();
-        private bool _isAutoTracked = true;
+        private bool _isAutoTracked = false;
         private bool _isTracking = false;
         private string _methodButtonLabel = string.Empty;
         private string _trackButtonLabel = string.Empty;
+        private DateOnly _startDate;
+        private TimeOnly _startTime;
+        private DateOnly _endDate;
+        private TimeOnly _endTime;
         private TimeSpan _stopWatchValue = new TimeSpan();
-        [Parameter] public required TimeEntryDto Model { get; set; } 
+        
+
+        // manual time tracking
+        [Parameter] public required TimeEntryManualDto Model { get; set; } 
+
+        // auto time tracking
+
+        // ...
+
 
         protected async override Task OnInitializedAsync()
         {
@@ -54,9 +65,13 @@ namespace SYC.App.Components.Pages.Tracking
 
         private async Task SetNewTimeEntry()
         {
-            Model = new TimeEntryDto();
-            Model.StartDate = DateTime.UtcNow;
-            Model.EndDate = DateTime.UtcNow.AddHours(1);
+            Model = new TimeEntryManualDto();
+            _startDate = DateOnly.FromDateTime(DateTime.Today);
+            _startTime = TimeOnly.FromDateTime(DateTime.Now);
+
+            _endDate = DateOnly.FromDateTime(DateTime.Today);
+            _endTime = TimeOnly.FromDateTime(DateTime.Now);
+
         }
        
         /// <summary>
@@ -73,7 +88,7 @@ namespace SYC.App.Components.Pages.Tracking
                 if (!_isTracking)
                 {
                     _isTracking = true;
-                    Model.StartDate = DateTime.UtcNow;
+                    //Model.StartDate = DateTime.UtcNow;
                 }
                 else
                 {
@@ -82,8 +97,8 @@ namespace SYC.App.Components.Pages.Tracking
                     // gather all time entry (start date, end date, duration) 
                     // and register to db
                     _isTracking = false;
-                    Model.EndDate = DateTime.UtcNow;
-                    Model.Duration = _stopWatchValue;
+                    //Model.EndDate = DateTime.UtcNow;
+                    //Model.Duration = _stopWatchValue;
                 }
 
                 // change text label on action button depending on time tracking state
@@ -108,7 +123,7 @@ namespace SYC.App.Components.Pages.Tracking
             await RegisterTimeEntry(Model);
         }
 
-        private async Task RegisterTimeEntry(TimeEntryDto dto)
+        private async Task RegisterTimeEntry(TimeEntryManualDto dto)
         {
             var result = await _http.PostAsJsonAsync("/Time/Register", dto);
         }

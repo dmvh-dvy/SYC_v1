@@ -11,15 +11,20 @@ namespace SYC.App.Controllers
     public class TimeController(ITimeService _service) : ControllerBase
     {
         [HttpGet]
-        public async Task<IReadOnlyList<TimeEntryDto>> LoadAll()
+        public async Task<IReadOnlyList<TimeEntryGetDto>> LoadAll()
         {
             return await _service.GetTimeEntriesAsync();
         }
 
         [HttpPost]
-        public async Task Register([FromBody] TimeEntryDto dto)
+        public async Task Register([FromBody] TimeEntryManualDto dto)
         {
-            await _service.RegisterTimeEntryAsync(dto);
+            await _service.AddTimeEntryAsync(dto);
         }
+
+        // post 
+
+        // separate method for add and update for auto tracking?
+    
     }
 }

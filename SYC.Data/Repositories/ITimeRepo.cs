@@ -6,6 +6,8 @@ namespace SYC.Data.Repositories
     {
         Task CreateAsync(TimeEntry entity);
         Task<IReadOnlyList<TimeEntry>> GetAllAsync();
+        Task<TimeEntry> GetAsync(Guid id);
         Task SaveAsync();
+        Task UpdateAsync(TimeEntry entity);
     }
 }

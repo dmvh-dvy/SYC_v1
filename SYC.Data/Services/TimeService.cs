@@ -1,4 +1,5 @@
 ﻿using SYC.Data.DTOs;
+using SYC.Data.Models;
 using SYC.Data.Repositories;
 using SYC.Data.Utilities;
 
@@ -7,20 +8,25 @@ namespace SYC.Data.Services
     public class TimeService(ITimeRepo _repo) : ITimeService
     {
         // get all time registries for presentation overview
-        public async Task<IReadOnlyList<TimeEntryDto>> GetTimeEntriesAsync()
+        public async Task<IReadOnlyList<TimeEntryGetDto>> GetTimeEntriesAsync()
         {
             var timeEntries = await _repo.GetAllAsync();
 
             return await timeEntries.MapTimeEntriesToDtoListAsync();
         }
 
-        // register a new time entry (needs a start- AND enddate)
-        public async Task RegisterTimeEntryAsync(TimeEntryDto dto)
+        // get existing time entry by unique id
+        public async Task<TimeEntryGetDto> GetTimeEntryAsync(Guid id)
         {
-            // calculate duration based of difference between end- and start date
-            dto.Duration = await CalculateDurationAsync(dto);
+            var timeEntry = await _repo.GetAsync(id);
 
-            // map Time entry DTO to time entry MODEL
+            return await timeEntry.ToDtoAsync();
+        }
+
+        // register a new time entry (with only start date)
+        public async Task AddTimeEntryAsync(TimeEntryAutoAddDto dto)
+        {
+            // map dto to model
             var timeEntry = await TimeMapper.ToEntityAsync(dto);
 
             // add newly created time entry and save to db
@@ -28,7 +34,31 @@ namespace SYC.Data.Services
             await _repo.SaveAsync();
         }
 
-        private async Task<TimeSpan> CalculateDurationAsync(TimeEntryDto dto)
+        public async Task AddTimeEntryAsync(TimeEntryManualDto dto)
+        {
+            // map dto to model
+            var timeEntry = await TimeMapper.ToEntityAsync(dto);
+
+            // add newly created time entry and save to db
+            await _repo.CreateAsync(timeEntry);
+            await _repo.SaveAsync();
+        }
+
+        // update existing time entry (with enddate and duration)
+        public async Task UpdateTimeEntryAsync(TimeEntryAutoUpdateDto dto)
+        {
+            // map dto to model
+            var timeEntry = await TimeMapper.ToEntityAsync(dto);
+
+            // calculate duration based of difference between end- and start date
+            timeEntry.Duration = await CalculateDurationAsync(timeEntry);
+
+            // update and save to db
+            await _repo.UpdateAsync(timeEntry);
+            await _repo.SaveAsync();
+        }
+
+        private async Task<TimeSpan> CalculateDurationAsync(TimeEntry dto)
         {
             return dto.EndDate!.Value - dto.StartDate;
         }
