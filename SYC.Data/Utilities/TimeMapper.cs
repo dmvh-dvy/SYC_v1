@@ -35,8 +35,8 @@ namespace SYC.Data.Utilities
         {
             return new TimeEntry
             {
-                StartDate = TimeHelper.ToDateTime(dto.StartDate, dto.StartTime),
-                EndDate = TimeHelper.ToDateTime(dto.EndDate!.Value, dto.EndTime!.Value),
+                StartDate = dto.StartDate.ToUniversalTime(),
+                EndDate = dto.EndDate!.Value.ToUniversalTime(),
                 Nfu = dto.Nfu
             };
         }
@@ -46,7 +46,7 @@ namespace SYC.Data.Utilities
         {
             return new TimeEntry
             {
-                StartDate = TimeHelper.ToDateTime(dto.StartDate, dto.StartTime),
+                StartDate = dto.StartDate.ToUniversalTime(),
                 Nfu = dto.Nfu
             };
         }
@@ -56,7 +56,7 @@ namespace SYC.Data.Utilities
         {
             return new TimeEntry
             {
-                EndDate = TimeHelper.ToDateTime(dto.EndDate!.Value, dto.EndTime!.Value),
+                EndDate = dto.EndDate!.Value.ToUniversalTime(),
                 Nfu = dto.Nfu
             };
         }

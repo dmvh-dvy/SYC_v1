@@ -5,39 +5,26 @@
 <div class="time-track-panel">
     <div class="time-track-panel-container">
         
-        <div class="time-track-mode">
-            <button class="track-method-button" @onclick="SwitchTrackMethod">@_methodButtonLabel</button>
+        <div class="time-track-mode-view">
+       
+            <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto">
+                        
+                <label>Start Date</label>
+                    <InputDate 
+                        Type="InputDateType.DateTimeLocal" 
+                        @bind-Value="_startDate" />
+
+                    <label>End Date</label>
+                    <InputDate 
+                        Type="InputDateType.DateTimeLocal"
+                        @bind-Value="_endDate" />
+
+                    <button class="form-submit" type="submit">Save</button>
+
+                </EditForm>
+
         </div>
 
-        
-            <div class="time-track-mode-view">
-
-                @if (_isAutoTracked)
-                {
-                    <label>@_stopWatchValue</label>
-                    <button class="time-track-button" @onclick="StopWatch">@_trackButtonLabel</button>
-                }
-                else
-                {
-                <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto">
-                        <label>Start Date</label>
-                        <InputDate Type="InputDateType.Date"
-                                   @bind-Value="_startDate" />
-                    <InputDate Type="InputDateType.Time"
-                               @bind-Value="_startTime" />
-
-                        <label>End Date</label>
-                    <InputDate Type="InputDateType.Date"
-                                   @bind-Value="_endDate" />
-                    <InputDate Type="InputDateType.Time"
-                               @bind-Value="_endTime" />
-
-                        <button class="form-submit" type="submit">Register</button>
-
-                    </EditForm>
-                }
-
-            </div>
     </div>
 </div>
 
