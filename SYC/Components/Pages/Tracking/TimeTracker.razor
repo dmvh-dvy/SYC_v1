@@ -27,7 +27,8 @@
 
 </div>
 
-<table>
+<table @key="_timeEntries">
+
     <thead>
         <tr>
             <td>Start Time</td>
@@ -35,10 +36,15 @@
             <td>Duration</td>
         </tr>
     </thead>
-    <tr>
-        <td>00:00</td>
-        <td>00:00</td>
-        <td>00:00</td>
-    </tr>
+   
+    @foreach (var item in _timeEntries)
+    {
+        <tr>
+            <td>@item.StartDate</td>
+            <td>@item.EndDate</td>
+            <td>@item.Duration</td>
+        </tr>
+    }
+    
 </table>
 

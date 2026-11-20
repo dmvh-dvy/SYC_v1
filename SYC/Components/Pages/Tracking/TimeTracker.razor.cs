@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components;
+using SYC.Data;
 using SYC.Data.DTOs;
 
 namespace SYC.App.Components.Pages.Tracking
@@ -8,14 +8,16 @@ namespace SYC.App.Components.Pages.Tracking
         private HttpClient _http = new HttpClient();
         private DateTime _startDate = DateTime.UtcNow;
         private DateTime _endDate = DateTime.UtcNow.AddHours(1);
+        private IReadOnlyList<TimeEntryViewModel> _timeEntries = new List<TimeEntryViewModel>();
         
-        [Parameter] public required TimeEntryManualDto Model { get; set; }
+        public required TimeEntryManualDto Model { get; set; }
 
         protected async override Task OnInitializedAsync()
         {
             _http.BaseAddress = new Uri("http://localhost:5039");
             _http.DefaultRequestHeaders.Add("Accept", "application/json");
             await ResetTimeEntry();
+            await GetAllTimeEntries();
             await base.OnInitializedAsync();
         }
 
@@ -42,6 +44,16 @@ namespace SYC.App.Components.Pages.Tracking
         private async Task RegisterTimeEntry(TimeEntryManualDto dto)
         {
             var result = await _http.PostAsJsonAsync("/Time/Register", dto);
+        }
+
+        private async Task GetAllTimeEntries()
+        {
+            var response = await _http.GetAsync("Time/LoadAll");
+
+            response.EnsureSuccessStatusCode();
+
+            _timeEntries = await response.Content.ReadFromJsonAsync<List<TimeEntryViewModel>>()
+                ?? throw new Exception("Failed to load Time Entries");
         }
     }
 }
