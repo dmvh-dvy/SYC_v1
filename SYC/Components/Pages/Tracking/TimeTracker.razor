@@ -3,29 +3,28 @@
 
 
 <div class="time-track-panel">
-    <div class="time-track-panel-container">
         
-        <div class="time-track-mode-view">
-       
-            <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto">
+        <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto" class="grid-form-container">
                         
-                <label>Start Date</label>
-                    <InputDate 
-                        Type="InputDateType.DateTimeLocal" 
-                        @bind-Value="_startDate" />
+            <div class="grid-column-labels">
+                    <label>Start Date</label>
+                     <label>End Date</label>
+            </div>
 
-                    <label>End Date</label>
-                    <InputDate 
-                        Type="InputDateType.DateTimeLocal"
-                        @bind-Value="_endDate" />
+            <div class="grid-column-datepickers">
+                 <InputDate Type="InputDateType.DateTimeLocal"
+                       @bind-Value="_startDate" />
+                <InputDate 
+                    Type="InputDateType.DateTimeLocal"
+                    @bind-Value="_endDate" />
+            </div>
 
-                    <button class="form-submit" type="submit">Save</button>
+            <div class="grid-row-buttons">
+                <button class="form-submit" type="submit">Save</button>
+            </div>
 
-                </EditForm>
+        </EditForm>
 
-        </div>
-
-    </div>
 </div>
 
 <table>
