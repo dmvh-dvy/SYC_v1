@@ -16,5 +16,7 @@ namespace SYC.Data.Models
         public DateTime? EndDate { get; set; }
         
         public TimeSpan? Duration { get; set; }
+        
+        public Guid? Nfu {  get; set; }
     }
 }

@@ -8,7 +8,7 @@ namespace SYC.Data.Services
     public class TimeService(ITimeRepo _repo) : ITimeService
     {
         // get all time registries for presentation overview
-        public async Task<IReadOnlyList<TimeEntryGetDto>> GetTimeEntriesAsync()
+        public async Task<IReadOnlyList<TimeEntryViewModel>> GetTimeEntriesAsync()
         {
             var timeEntries = await _repo.GetAllAsync();
 
@@ -16,7 +16,7 @@ namespace SYC.Data.Services
         }
 
         // get existing time entry by unique id
-        public async Task<TimeEntryGetDto> GetTimeEntryAsync(Guid id)
+        public async Task<TimeEntryViewModel> GetTimeEntryAsync(Guid id)
         {
             var timeEntry = await _repo.GetAsync(id);
 

@@ -6,8 +6,8 @@ namespace SYC.Data.Services
     {
         Task AddTimeEntryAsync(TimeEntryAutoAddDto dto);
         Task AddTimeEntryAsync(TimeEntryManualDto dto);
-        Task<IReadOnlyList<TimeEntryGetDto>> GetTimeEntriesAsync();
-        Task<TimeEntryGetDto> GetTimeEntryAsync(Guid id);
+        Task<IReadOnlyList<TimeEntryViewModel>> GetTimeEntriesAsync();
+        Task<TimeEntryViewModel> GetTimeEntryAsync(Guid id);
         Task UpdateTimeEntryAsync(TimeEntryAutoUpdateDto dto);
     }
 }

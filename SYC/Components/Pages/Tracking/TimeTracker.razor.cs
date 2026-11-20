@@ -10,10 +10,10 @@ namespace SYC.App.Components.Pages.Tracking
         private bool _isTracking = false;
         private string _methodButtonLabel = string.Empty;
         private string _trackButtonLabel = string.Empty;
-        private DateOnly _startDate;
-        private TimeOnly _startTime;
-        private DateOnly _endDate;
-        private TimeOnly _endTime;
+        private DateOnly _startDate = DateOnly.FromDateTime(DateTime.Today);
+        private TimeOnly _startTime = TimeOnly.FromDateTime(DateTime.UtcNow);
+        private DateOnly _endDate = DateOnly.FromDateTime(DateTime.Today);
+        private TimeOnly _endTime = TimeOnly.FromDateTime(DateTime.UtcNow);
         private TimeSpan _stopWatchValue = new TimeSpan();
         
 
@@ -67,10 +67,10 @@ namespace SYC.App.Components.Pages.Tracking
         {
             Model = new TimeEntryManualDto();
             _startDate = DateOnly.FromDateTime(DateTime.Today);
-            _startTime = TimeOnly.FromDateTime(DateTime.Now);
+            _startTime = TimeOnly.FromDateTime(DateTime.UtcNow);
 
             _endDate = DateOnly.FromDateTime(DateTime.Today);
-            _endTime = TimeOnly.FromDateTime(DateTime.Now);
+            _endTime = TimeOnly.FromDateTime(DateTime.UtcNow);
 
         }
        
@@ -126,6 +126,11 @@ namespace SYC.App.Components.Pages.Tracking
         private async Task RegisterTimeEntry(TimeEntryManualDto dto)
         {
             var result = await _http.PostAsJsonAsync("/Time/Register", dto);
+        }
+
+        private async Task FillInTimeEntry()
+        {
+
         }
     }
 }

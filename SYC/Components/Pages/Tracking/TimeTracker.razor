@@ -3,7 +3,7 @@
 
 
 <div class="time-track-panel">
-    <div class="time-track-panel-container" @key="Model.Id">
+    <div class="time-track-panel-container">
         
         <div class="time-track-mode">
             <button class="track-method-button" @onclick="SwitchTrackMethod">@_methodButtonLabel</button>
@@ -19,7 +19,7 @@
                 }
                 else
                 {
-                    <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryDto">
+                <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto">
                         <label>Start Date</label>
                         <InputDate Type="InputDateType.Date"
                                    @bind-Value="_startDate" />
