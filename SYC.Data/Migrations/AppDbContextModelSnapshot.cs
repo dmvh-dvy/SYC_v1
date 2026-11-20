@@ -41,6 +41,10 @@ namespace SYC.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("end_date");
 
+                    b.Property<Guid?>("Nfu")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nfu");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("start_date");
