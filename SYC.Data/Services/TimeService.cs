@@ -38,6 +38,7 @@ namespace SYC.Data.Services
         {
             // map dto to model
             var timeEntry = await TimeMapper.ToEntityAsync(dto);
+            timeEntry.Duration = await CalculateDurationAsync(timeEntry);
 
             // add newly created time entry and save to db
             await _repo.CreateAsync(timeEntry);
@@ -60,7 +61,8 @@ namespace SYC.Data.Services
 
         private async Task<TimeSpan> CalculateDurationAsync(TimeEntry dto)
         {
-            return dto.EndDate!.Value - dto.StartDate;
+            var duration = dto.EndDate!.Value - dto.StartDate;
+            return new TimeSpan(duration.Days, duration.Hours, duration.Minutes);
         }
     }
 }
