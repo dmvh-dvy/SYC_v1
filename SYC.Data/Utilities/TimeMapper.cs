@@ -1,5 +1,6 @@
-﻿using SYC.Data.Models;
-using SYC.Data.DTOs;
+﻿using SYC.Data.DTOs;
+using SYC.Data.Models;
+using System.Globalization;
 
 namespace SYC.Data.Utilities
 {
@@ -8,11 +9,12 @@ namespace SYC.Data.Utilities
         // mapping needed from backend to front end
         public static async Task<TimeEntryViewModel> ToDtoAsync(this TimeEntry entry)
         {
+            // format date time to specific presentation format
             return new TimeEntryViewModel
             {
-                StartDate = entry.StartDate,
-                EndDate = entry.EndDate,
-                Duration = entry.Duration,
+                StartDate = entry.StartDate.ToString("ddd d MM yyyy HH:mm", CultureInfo.CreateSpecificCulture("nl-BE")),
+                EndDate = entry.EndDate!.Value.ToString("ddd d MM yyyy HH:mm", CultureInfo.CreateSpecificCulture("nl-BE")),
+                Duration = entry.Duration!.Value.ToString(@"hh\:mm", CultureInfo.CreateSpecificCulture("nl-BE")),
                 Nfu = entry.Nfu!.Value
             };
         }

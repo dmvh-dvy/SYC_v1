@@ -9,7 +9,7 @@ namespace SYC.App.Components.Pages.Tracking
         private DateTime _startDate = DateTime.UtcNow;
         private DateTime _endDate = DateTime.UtcNow.AddHours(1);
         private IReadOnlyList<TimeEntryViewModel> _timeEntries = new List<TimeEntryViewModel>();
-        
+
         public required TimeEntryManualDto Model { get; set; }
 
         protected async override Task OnInitializedAsync()
@@ -34,7 +34,7 @@ namespace SYC.App.Components.Pages.Tracking
             // validate start and end date
             await RegisterTimeEntry(Model);
         }
-      
+
         private async Task FillInTimeEntry()
         {
             Model.StartDate = _startDate;

@@ -5,11 +5,11 @@
     {
         // 'required' modifier indicates that the field or property it applies to must be initialized by an object initializer.
         // When an instance of this class is instantiated, compiler will warn that these properties need to be filled in.
-        public required DateTime StartDate { get; set; }
+        public required string StartDate { get; set; }
 
-        public DateTime? EndDate { get; set; }
+        public string? EndDate { get; set; } = string.Empty;
 
-        public TimeSpan? Duration { get; set; }
+        public string? Duration { get; set; } = string.Empty;
 
         public required Guid Nfu { get; set; }
     }

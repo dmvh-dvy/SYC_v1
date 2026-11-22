@@ -1,6 +1,4 @@
-﻿
-
-namespace SYC.Data.Models
+﻿namespace SYC.Data.Models
 {
     /// <summary>
     /// A class that represents a time registration
