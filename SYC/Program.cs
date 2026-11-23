@@ -14,7 +14,6 @@ services.AddDbContext<AppDbContext>();
 services.AddScoped(typeof(ITimeRepo), typeof(TimeRepo));
 services.AddScoped(typeof(ITimeService), typeof(TimeService));
 
-services.AddValidation();
 services.AddControllers();
 
 services.AddRazorComponents()
@@ -34,8 +33,11 @@ using (var scope = app.Services.CreateScope())
 
 app.UseAntiforgery();
 
+// more info: https://www.c-sharpcorner.com/blogs/understanding-mapstaticassets-in-asp-net-core-90?srsltid=AYCX9vKfZnHt2ns0cjPjWMWwIaZD9BKojrnz0tTQQnUqkWliUlJ-z0b4 
 app.MapStaticAssets();
+
 app.MapControllers();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

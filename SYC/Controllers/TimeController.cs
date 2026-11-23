@@ -8,7 +8,6 @@ namespace SYC.App.Controllers
     [ApiController]
     [Route("[controller]/[action]")]
 
-    // TODO: add Authorization
     public class TimeController(ITimeService _service) : ControllerBase
     {
         [HttpGet]
@@ -22,10 +21,5 @@ namespace SYC.App.Controllers
         {
             await _service.AddTimeEntryAsync(dto);
         }
-
-        // post 
-
-        // separate method for add and update for auto tracking?
-    
     }
 }
