@@ -9,17 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 var services = builder.Services;
 
-var conn = builder.Configuration.GetConnectionString("DefaultConnection");
-
-services.AddDbContextFactory<AppDbContext>(options =>
-{
-    options.UseLazyLoadingProxies();
-    options.UseNpgsql(conn, builder =>
-    {
-        builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
-    });
-    options.UseSnakeCaseNamingConvention();
-});
+services.AddDbContext<AppDbContext>();
 
 services.AddScoped(typeof(ITimeRepo), typeof(TimeRepo));
 services.AddScoped(typeof(ITimeService), typeof(TimeService));
