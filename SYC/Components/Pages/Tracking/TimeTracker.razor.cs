@@ -1,5 +1,5 @@
-using SYC.Data;
 using SYC.Data.DTOs;
+using SYC.Data.ViewModels;
 
 namespace SYC.App.Components.Pages.Tracking
 {

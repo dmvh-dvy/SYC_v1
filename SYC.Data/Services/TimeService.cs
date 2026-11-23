@@ -1,7 +1,7 @@
 ﻿using SYC.Data.DTOs;
-using SYC.Data.Models;
 using SYC.Data.Repositories;
 using SYC.Data.Utilities;
+using SYC.Data.ViewModels;
 
 namespace SYC.Data.Services
 {

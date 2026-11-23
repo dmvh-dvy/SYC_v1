@@ -1,4 +1,4 @@
-﻿namespace SYC.Data
+﻿namespace SYC.Data.ViewModels
 {
     // basic viewmodel to bring data from backend to frontend (presentation)
     public class TimeEntryViewModel

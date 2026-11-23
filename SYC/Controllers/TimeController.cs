@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SYC.Data;
 using SYC.Data.DTOs;
 using SYC.Data.Services;
+using SYC.Data.ViewModels;
 
 namespace SYC.App.Controllers
 {

@@ -1,5 +1,6 @@
 ﻿using SYC.Data.DTOs;
 using SYC.Data.Models;
+using SYC.Data.ViewModels;
 
 namespace SYC.Data.Utilities
 {
