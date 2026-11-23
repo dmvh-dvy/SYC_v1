@@ -7,7 +7,6 @@
         public DateTime StartDate { get; set; }
 
         public DateTime? EndDate { get; set; }
-
         
         public Guid Nfu { get; set; } = Guid.NewGuid();
     }
