@@ -2,7 +2,6 @@
 using SYC.Data.Models;
 using SYC.Data.Repositories;
 using SYC.Data.Utilities;
-using System.Globalization;
 
 namespace SYC.Data.Services
 {
@@ -39,7 +38,6 @@ namespace SYC.Data.Services
         {
             // map dto to model
             var timeEntry = await TimeMapper.ToEntityAsync(dto);
-            timeEntry.Duration = await CalculateDurationAsync(timeEntry);
 
             // add newly created time entry and save to db
             await _repo.CreateAsync(timeEntry);
@@ -53,17 +51,11 @@ namespace SYC.Data.Services
             var timeEntry = await TimeMapper.ToEntityAsync(dto);
 
             // calculate duration based of difference between end- and start date
-            timeEntry.Duration = await CalculateDurationAsync(timeEntry);
+            //timeEntry.Duration = await CalculateDurationAsync(timeEntry);
 
             // update and save to db
             await _repo.UpdateAsync(timeEntry);
             await _repo.SaveAsync();
-        }
-
-        private async Task<TimeSpan> CalculateDurationAsync(TimeEntry dto)
-        {
-            var duration = dto.EndDate!.Value - dto.StartDate;
-            return new TimeSpan(duration.Days, duration.Hours, duration.Minutes);
         }
     }
 }

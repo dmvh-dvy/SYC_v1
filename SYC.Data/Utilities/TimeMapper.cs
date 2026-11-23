@@ -1,6 +1,5 @@
 ﻿using SYC.Data.DTOs;
 using SYC.Data.Models;
-using System.Globalization;
 
 namespace SYC.Data.Utilities
 {
@@ -12,9 +11,9 @@ namespace SYC.Data.Utilities
             // format date time to specific presentation format
             return new TimeEntryViewModel
             {
-                StartDate = entry.StartDate.ToString("ddd d MM yyyy HH:mm", CultureInfo.CreateSpecificCulture("nl-BE")),
-                EndDate = entry.EndDate!.Value.ToString("ddd d MM yyyy HH:mm", CultureInfo.CreateSpecificCulture("nl-BE")),
-                Duration = entry.Duration!.Value.ToString(@"hh\:mm", CultureInfo.CreateSpecificCulture("nl-BE")),
+                StartDate = entry.StartDate.Format(),
+                EndDate = entry.EndDate!.Value.Format(),
+                Duration = entry.Duration!.Value.Format(),
                 Nfu = entry.Nfu!.Value
             };
         }
@@ -39,6 +38,7 @@ namespace SYC.Data.Utilities
             {
                 StartDate = dto.StartDate.ToUniversalTime(),
                 EndDate = dto.EndDate!.Value.ToUniversalTime(),
+                Duration = dto.CalculateDuration(),
                 Nfu = dto.Nfu
             };
         }
