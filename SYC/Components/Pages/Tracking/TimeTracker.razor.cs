@@ -38,6 +38,7 @@ namespace SYC.App.Components.Pages.Tracking
 
         private async Task FillInTimeEntry()
         {
+            Model.WorkItem = _taskTitle;
             Model.StartDate = _startDate;
             Model.EndDate = _endDate;
         }
