@@ -12,7 +12,7 @@ namespace SYC.Data.Services
         {
             var timeEntries = await _repo.GetAllAsync();
 
-            return await timeEntries.MapTimeEntriesToDtoListAsync();
+            return await timeEntries.ToVmListAsync();
         }
 
         // get existing time entry by unique id
@@ -20,7 +20,7 @@ namespace SYC.Data.Services
         {
             var timeEntry = await _repo.GetAsync(id);
 
-            return await timeEntry.ToDtoAsync();
+            return await timeEntry.ToVmAsync();
         }
 
         // register a new time entry (with only start date)

@@ -4,7 +4,11 @@
 <div class="time-track-panel">
         
         <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto" class="grid-form-container">
-                        
+            <div class="">
+                <label>Task</label>
+                <InputText @bind-Value="_taskTitle"/>
+            </div>            
+
             <div class="grid-column-labels">
                     <label>Start Date</label>
                      <label>End Date</label>
@@ -26,10 +30,11 @@
 
 </div>
 
-<table @key="_timeEntries">
+<table>
 
     <thead>
         <tr>
+            <td>Task</td>
             <td>Start Time</td>
             <td>End Time</td>
             <td>Duration</td>
@@ -39,6 +44,7 @@
     @foreach (var item in _timeEntries)
     {
         <tr>
+            <td>@item.WorkItem</td>
             <td>@item.StartDate</td>
             <td>@item.EndDate</td>
             <td>@item.Duration</td>

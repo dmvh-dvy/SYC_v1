@@ -4,6 +4,8 @@
     // unique id is created in db
     public class TimeEntryManualDto
     {
+        public string? WorkItem { get; set; }
+
         public DateTime StartDate { get; set; }
 
         public DateTime? EndDate { get; set; }

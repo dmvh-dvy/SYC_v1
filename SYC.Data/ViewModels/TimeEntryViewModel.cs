@@ -3,6 +3,8 @@
     // basic viewmodel to bring data from backend to frontend (presentation)
     public class TimeEntryViewModel
     {
+        public required string WorkItem { get; set; } 
+
         // 'required' modifier indicates that the field or property it applies to must be initialized by an object initializer.
         // When an instance of this class is instantiated, compiler will warn that these properties need to be filled in.
         public required string StartDate { get; set; }

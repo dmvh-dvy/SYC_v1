@@ -6,6 +6,7 @@ namespace SYC.App.Components.Pages.Tracking
     public partial class TimeTracker
     {
         private HttpClient _http = new HttpClient();
+        private string _taskTitle = string.Empty;
         private DateTime _startDate = DateTime.UtcNow;
         private DateTime _endDate = DateTime.UtcNow.AddHours(1);
         private IReadOnlyList<TimeEntryViewModel> _timeEntries = new List<TimeEntryViewModel>();

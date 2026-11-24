@@ -7,11 +7,12 @@ namespace SYC.Data.Utilities
     public static class TimeMapper
     {
         // mapping needed from backend to front end
-        public static async Task<TimeEntryViewModel> ToDtoAsync(this TimeEntry entry)
+        public static async Task<TimeEntryViewModel> ToVmAsync(this TimeEntry entry)
         {
             // format date time to specific presentation format
             return new TimeEntryViewModel
             {
+                WorkItem = entry.WorkItem,
                 StartDate = entry.StartDate.Format(),
                 EndDate = entry.EndDate!.Value.Format(),
                 Duration = entry.Duration!.Value.Format(),
@@ -19,13 +20,13 @@ namespace SYC.Data.Utilities
             };
         }
 
-        public static async Task<IReadOnlyList<TimeEntryViewModel>> MapTimeEntriesToDtoListAsync(this IReadOnlyList<TimeEntry> timeEntries)
+        public static async Task<IReadOnlyList<TimeEntryViewModel>> ToVmListAsync(this IReadOnlyList<TimeEntry> timeEntries)
         {
             var dtoList = new List<TimeEntryViewModel>();
 
             for (int i = 0; i < timeEntries.Count; i++)
             {
-                var dto = await timeEntries[i].ToDtoAsync();
+                var dto = await timeEntries[i].ToVmAsync();
                 dtoList.Add(dto);
             }
 
@@ -37,6 +38,7 @@ namespace SYC.Data.Utilities
         {
             return new TimeEntry
             {
+                WorkItem = dto.WorkItem,
                 StartDate = dto.StartDate.ToUniversalTime(),
                 EndDate = dto.EndDate!.Value.ToUniversalTime(),
                 Duration = dto.CalculateDuration(),
