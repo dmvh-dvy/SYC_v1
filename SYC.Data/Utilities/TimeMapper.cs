@@ -38,7 +38,7 @@ namespace SYC.Data.Utilities
         {
             return new TimeEntry
             {
-                WorkItem = dto.WorkItem,
+                WorkItem = dto.WorkItem!,
                 StartDate = dto.StartDate.ToUniversalTime(),
                 EndDate = dto.EndDate!.Value.ToUniversalTime(),
                 Duration = dto.CalculateDuration(),

@@ -1,0 +1,17 @@
+﻿
+
+<form onsubmit="@Submit" >
+    
+    <label for="task-title">Task</label>
+        <input type="text" id="task-title" name="task-title" @bind-value="Model!.WorkItem"/>
+
+    <label for="start-date">Start Date</label>
+    <input type="datetime-local" id="start-date" name="start-date" @bind-value="Model.StartDate" />
+
+    <label for="end-date">End Date</label>
+    <input type="datetime-local" id="end-date" name="end-date" @bind-value="Model.EndDate" />
+
+    <button formmethod="post" type="submit">Save</button>
+
+</form>
+

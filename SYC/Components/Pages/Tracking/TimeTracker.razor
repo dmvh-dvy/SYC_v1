@@ -3,7 +3,9 @@
 
 <div class="time-track-panel">
         
-        <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto" class="grid-form-container">
+    <TimeTrackerForm OnTimeEntrySubmit="RegisterTimeEntry"/>
+
+     @*    <EditForm Model="Model" OnSubmit="Submit" FormName="TimeEntryManualDto" class="grid-form-container">
             <div class="">
                 <label>Task</label>
                 <InputText @bind-Value="_taskTitle"/>
@@ -27,7 +29,7 @@
             </div>
 
         </EditForm>
-
+ *@
 </div>
 
 <table>
