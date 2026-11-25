@@ -1,17 +1,33 @@
 ﻿
 
-<form onsubmit="@Submit" >
+<form onsubmit="@Submit" class="grid-form-container">
     
-    <label for="task-title">Task</label>
-        <input type="text" id="task-title" name="task-title" @bind-value="Model!.WorkItem"/>
+    <div>
 
-    <label for="start-date">Start Date</label>
-    <input type="datetime-local" id="start-date" name="start-date" @bind-value="Model.StartDate" />
+        <div class="grid-form-row">
+        
+            <label for="task-title" class="grid-column-labels">Task</label>
+            <input type="text" id="task-title" name="task-title" @bind-value="Model!.WorkItem" />
 
-    <label for="end-date">End Date</label>
-    <input type="datetime-local" id="end-date" name="end-date" @bind-value="Model.EndDate" />
+        </div>
 
-    <button formmethod="post" type="submit">Save</button>
+        <div class="grid-form-row">
+    
+            <label for="start-date" class="grid-column-labels">Start Date</label>
+            <input type="datetime-local" id="start-date" name="start-date" @bind-value="Model.StartDate" />
+
+        </div>
+
+        <div class="grid-form-row">
+
+            <label for="end-date" class="grid-column-labels">End Date</label>
+            <input type="datetime-local" id="end-date" name="end-date" @bind-value="Model.EndDate" />
+
+        </div>
+
+    </div>
+
+    <button formmethod="post" type="submit" class="form-submit">Save</button>
 
 </form>
 

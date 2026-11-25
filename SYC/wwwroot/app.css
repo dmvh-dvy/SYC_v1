@@ -244,20 +244,28 @@ tr:hover {
     outline: 2px solid #396DA4;
 }
 
+/*
+        ========================================
+        Manual Time Tracker Form Styles
+        ========================================
+        */
+
 .grid-form-container {
     display: flex;
     flex-direction: column;
+}
 
+
+.grid-form-row {
+    padding: 15px;
+    margin: 0px 35px;
+    display: inline-flex;
+    flex-flow: column;
 }
 
 .grid-column-labels {
-}
-
-.grid-column-datepickers {
-}
-
-.grid-row-buttons {
-    align-self: self-end;
+    align-self: flex-start;
+    padding: 3px;
 }
 
 .form-submit {
@@ -271,6 +279,7 @@ tr:hover {
     display: inline-block;
     font-size: 16px;
     cursor: pointer;
+    align-self: self-end;
 }
 
     .form-submit:hover {
@@ -281,7 +290,7 @@ tr:hover {
     background-color: #6c757d;
     border: none;
     color: white;
-    padding: 15px 32px;
+    padding: 15px 30px;
     margin: 5px 3px;
     text-align: center;
     text-decoration: none;
