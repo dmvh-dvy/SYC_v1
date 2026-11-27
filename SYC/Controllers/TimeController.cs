@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SYC.Data.DTOs;
 using SYC.Data.Services;
+using SYC.Data.Utilities;
 using SYC.Data.ViewModels;
 
 namespace SYC.App.Controllers
@@ -17,8 +18,15 @@ namespace SYC.App.Controllers
         }
 
         [HttpPost]
+        [TimeValidation]
         public async Task Register([FromBody] TimeEntryManualDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                BadRequest(ModelState);
+            }
+
+
             await _service.AddTimeEntryAsync(dto);
         }
     }

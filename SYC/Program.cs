@@ -31,6 +31,12 @@ using (var scope = app.Services.CreateScope())
     scope.Dispose();
 }
 
+if (app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error", createScopeForErrors: true);
+}
+
+
 app.UseAntiforgery();
 
 // more info: https://www.c-sharpcorner.com/blogs/understanding-mapstaticassets-in-asp-net-core-90?srsltid=AYCX9vKfZnHt2ns0cjPjWMWwIaZD9BKojrnz0tTQQnUqkWliUlJ-z0b4 

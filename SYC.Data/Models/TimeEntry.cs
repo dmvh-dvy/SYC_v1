@@ -1,4 +1,6 @@
-﻿namespace SYC.Data.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SYC.Data.Models
 {
     /// <summary>
     /// A class that represents a time registration
@@ -9,10 +11,13 @@
     {
         public string WorkItem { get; set; } = string.Empty;
 
+        
         public DateTime StartDate { get; set; }
         
+       
         public DateTime? EndDate { get; set; }
         
+       
         public TimeSpan? Duration { get; set; }
     }
 }
