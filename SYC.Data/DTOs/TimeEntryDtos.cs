@@ -1,10 +1,7 @@
-﻿using SYC.Data.Utilities;
-
-namespace SYC.Data.DTOs
+﻿namespace SYC.Data.DTOs
 {
     // dto for manual time tracking
     // unique id is created in db
-    //[TimeValidation]
     public class TimeEntryManualDto 
     {
         public string? WorkItem { get; set; }
