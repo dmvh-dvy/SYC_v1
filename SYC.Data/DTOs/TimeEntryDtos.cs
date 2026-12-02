@@ -1,13 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using SYC.Data.Utilities;
 
 namespace SYC.Data.DTOs
 {
     // dto for manual time tracking
     // unique id is created in db
+    //[TimeValidation]
     public class TimeEntryManualDto 
     {
-        [Required]
-        [StringLength(100, ErrorMessage = "Task title can't be more than 100 characters.")]
         public string? WorkItem { get; set; }
 
         public DateTime StartDate { get; set; }

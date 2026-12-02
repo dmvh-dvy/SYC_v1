@@ -50,9 +50,6 @@ namespace SYC.Data.Services
             // map dto to model
             var timeEntry = await TimeMapper.ToEntityAsync(dto);
 
-            // calculate duration based of difference between end- and start date
-            //timeEntry.Duration = await CalculateDurationAsync(timeEntry);
-
             // update and save to db
             await _repo.UpdateAsync(timeEntry);
             await _repo.SaveAsync();

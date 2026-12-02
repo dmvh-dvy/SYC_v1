@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using SYC.Data.Utilities;
+using System.ComponentModel.DataAnnotations;
+using System.Timers;
 
 namespace SYC.Data.Models
 {
@@ -7,17 +9,23 @@ namespace SYC.Data.Models
     /// </summary>
     /// More info about DateTime:
     // https://learn.microsoft.com/en-us/dotnet/standard/datetime/choosing-between-datetime
-    public class TimeEntry : _baseModel
+    //[TimeValidation]
+    public class TimeEntry : _baseModel //, IValidatableObject
     {
         public string WorkItem { get; set; } = string.Empty;
 
-        
+
         public DateTime StartDate { get; set; }
-        
-       
+
+
         public DateTime? EndDate { get; set; }
-        
-       
+
+
         public TimeSpan? Duration { get; set; }
+
+        //public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        //{
+        //    return ValidationHelper.Validate(this);
+        //}
     }
 }

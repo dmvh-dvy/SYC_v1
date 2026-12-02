@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SYC.App.Components;
+using SYC.App.Middleware;
 using SYC.Data.EF;
 using SYC.Data.Repositories;
 using SYC.Data.Services;
@@ -16,8 +17,12 @@ services.AddScoped(typeof(ITimeService), typeof(TimeService));
 
 services.AddControllers();
 
-services.AddRazorComponents()
+services.AddRazorComponents(options => options.DetailedErrors = false)
     .AddInteractiveServerComponents();
+
+services.AddExceptionHandler<CustomExceptionHandler>();
+
+//services.AddValidation();
 
 var app = builder.Build();
 
@@ -35,7 +40,6 @@ if (app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
 }
-
 
 app.UseAntiforgery();
 

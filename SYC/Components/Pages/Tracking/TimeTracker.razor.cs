@@ -13,17 +13,21 @@ namespace SYC.App.Components.Pages.Tracking
             _http.BaseAddress = new Uri("http://localhost:5039");
             _http.DefaultRequestHeaders.Add("Accept", "application/json");
             await GetAllTimeEntries();
-            await base.OnInitializedAsync();
         }
        
         private async Task RegisterTimeEntry(TimeEntryManualDto dto)
         {
             var result = await _http.PostAsJsonAsync("/Time/Register", dto);
+
+            if (result.IsSuccessStatusCode)
+            {
+                await GetAllTimeEntries();
+            }
         }
 
         private async Task GetAllTimeEntries()
         {
-            var response = await _http.GetAsync("Time/LoadAlls");
+            var response = await _http.GetAsync("Time/LoadAll");
 
             response.EnsureSuccessStatusCode();
 

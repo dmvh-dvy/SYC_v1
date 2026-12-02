@@ -1,24 +1,33 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using SYC.Data.DTOs;
+using SYC.Data.EventHandlers;
 
 namespace SYC.App.Components.Pages.Tracking
 {
     public partial class TimeTrackerForm
     {
-        [Parameter] 
-        public EventCallback<TimeEntryManualDto> OnTimeEntrySubmit { get; set; }
-        private TimeEntryManualDto? Model { get; set; }
+        [Parameter] public EventCallback<TimeEntryManualDto> OnTimeEntrySubmit { get; set; }
+        [SupplyParameterFromForm] private TimeEntryManualDto? Model { get; set; }
+        [CascadingParameter] public EditContext? EditContext {  get; set; }
 
+        public required FieldFormEventHandler FieldFormEventHandler { get; set; }
 
         protected async override Task OnInitializedAsync()
         {
             await ResetTimeEntry();
-            await base.OnInitializedAsync();
+            EditContext = new EditContext(Model!);
+            FieldFormEventHandler = new FieldFormEventHandler();
+            FieldFormEventHandler.FieldFormChanged += OnFieldChanged;
         }
+
 
         private async Task Submit()
         {
-          await OnTimeEntrySubmit.InvokeAsync(Model);
+            if (EditContext!.Validate())
+            {
+                await OnTimeEntrySubmit.InvokeAsync(Model);
+            }
         }
 
         private async Task ResetTimeEntry()
@@ -31,39 +40,10 @@ namespace SYC.App.Components.Pages.Tracking
             };
         }
 
-        private async Task ValidateInputAsync()
+        private void OnFieldChanged(object? sender, FieldFormChangedEventArgs e)
         {
-            // validate task title:
-            //          not empty?  
-            //          max length?
-
-
-
-            // validate common date time:
-            //          no dates before ....?
-            //          no dates in future...?
-
-            // validate start date
-
-            // validate end date
-
-            // validate if time entry already exists in list overview
-
-            // Validate if end date is after start date
-
-            // if new entry, round by 5 minutes
-
+            Model!.WorkItem = e.WorkItem?.ToString();
+            EditContext?.NotifyFieldChanged(new FieldIdentifier(Model, nameof(Model.WorkItem)));
         }
-
-        private async Task ValidateText()
-        {
-            
-        }
-
-
-        // add limitations to time registration (per day / week / month / year) ?
-
-        // after calculation duration
-        // check number unregistered hours (per day / week / month / year) ?
     }
 }
