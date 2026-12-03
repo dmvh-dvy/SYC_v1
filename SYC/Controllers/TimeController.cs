@@ -17,7 +17,7 @@ namespace SYC.App.Controllers
         }
 
         [HttpPost]
-        public async Task Register([FromBody] TimeEntryManualDto dto)
+        public async Task Register([FromBody] TimeEntryDto dto)
         {
             await _service.AddTimeEntryAsync(dto);
         }

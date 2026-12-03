@@ -15,7 +15,7 @@ namespace SYC.App.Components.Pages.Tracking
             await GetAllTimeEntries();
         }
        
-        private async Task RegisterTimeEntry(TimeEntryManualDto dto)
+        private async Task RegisterTimeEntry(TimeEntryDto dto)
         {
             var result = await _http.PostAsJsonAsync("/Time/Register", dto);
 
@@ -27,7 +27,7 @@ namespace SYC.App.Components.Pages.Tracking
 
         private async Task GetAllTimeEntries()
         {
-            var response = await _http.GetAsync("Time/LoadAll");
+            var response = await _http.GetAsync("Time/LoadAlls");
 
             response.EnsureSuccessStatusCode();
 

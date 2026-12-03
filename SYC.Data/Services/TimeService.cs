@@ -23,35 +23,13 @@ namespace SYC.Data.Services
             return await timeEntry.ToVmAsync();
         }
 
-        // register a new time entry (with only start date)
-        public async Task AddTimeEntryAsync(TimeEntryAutoAddDto dto)
+        public async Task AddTimeEntryAsync(TimeEntryDto dto)
         {
             // map dto to model
             var timeEntry = await TimeMapper.ToEntityAsync(dto);
 
             // add newly created time entry and save to db
             await _repo.CreateAsync(timeEntry);
-            await _repo.SaveAsync();
-        }
-
-        public async Task AddTimeEntryAsync(TimeEntryManualDto dto)
-        {
-            // map dto to model
-            var timeEntry = await TimeMapper.ToEntityAsync(dto);
-
-            // add newly created time entry and save to db
-            await _repo.CreateAsync(timeEntry);
-            await _repo.SaveAsync();
-        }
-
-        // update existing time entry (with enddate and duration)
-        public async Task UpdateTimeEntryAsync(TimeEntryAutoUpdateDto dto)
-        {
-            // map dto to model
-            var timeEntry = await TimeMapper.ToEntityAsync(dto);
-
-            // update and save to db
-            await _repo.UpdateAsync(timeEntry);
             await _repo.SaveAsync();
         }
     }

@@ -5,7 +5,7 @@ namespace SYC.Data.Utilities
 {
     public static class TimeHelper
     {
-        public static TimeSpan CalculateDuration(this TimeEntryManualDto timeEntry)
+        public static TimeSpan CalculateDuration(this TimeEntryDto timeEntry)
         {
             var timeInterval = timeEntry.EndDate - timeEntry.StartDate;
             var days = timeInterval!.Value.Days;

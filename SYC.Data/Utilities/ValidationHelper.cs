@@ -52,7 +52,7 @@ namespace SYC.Data.Utilities
             yield return ValidationResult.Success!;
         }
 
-        public static IEnumerable<ValidationResult> Validate(this TimeEntryManualDto timeEntry)
+        public static IEnumerable<ValidationResult> Validate(this TimeEntryDto timeEntry)
         {
             // Task title cannot be empty
             if (timeEntry.WorkItem!.IsWhiteSpace() || timeEntry.WorkItem! == string.Empty)

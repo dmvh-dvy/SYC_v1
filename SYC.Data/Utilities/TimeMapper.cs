@@ -34,7 +34,7 @@ namespace SYC.Data.Utilities
         }
 
         // map a new manual time entry with startdate and enddate
-        public static async Task<TimeEntry> ToEntityAsync(this TimeEntryManualDto dto)
+        public static async Task<TimeEntry> ToEntityAsync(this TimeEntryDto dto)
         {
             return new TimeEntry
             {
@@ -42,26 +42,6 @@ namespace SYC.Data.Utilities
                 StartDate = dto.StartDate.ToUniversalTime(),
                 EndDate = dto.EndDate!.Value.ToUniversalTime(),
                 Duration = dto.CalculateDuration(),
-                Nfu = dto.Nfu
-            };
-        }
-
-        // map new auto created time entry with only a startdate
-        public static async Task<TimeEntry> ToEntityAsync(this TimeEntryAutoAddDto dto)
-        {
-            return new TimeEntry
-            {
-                StartDate = dto.StartDate.ToUniversalTime(),
-                Nfu = dto.Nfu
-            };
-        }
-
-        // map an updated auto time entry with startdate and enddate
-        public static async Task<TimeEntry> ToEntityAsync(this TimeEntryAutoUpdateDto dto)
-        {
-            return new TimeEntry
-            {
-                EndDate = dto.EndDate!.Value.ToUniversalTime(),
                 Nfu = dto.Nfu
             };
         }

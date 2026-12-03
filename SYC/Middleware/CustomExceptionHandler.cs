@@ -6,19 +6,17 @@ namespace SYC.App.Middleware
 {
     public class CustomExceptionHandler : IExceptionHandler
     {
-        private static string _errorMessage = string.Empty;
-        public static string ErrorMessage => _errorMessage;
-
         public ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
         {
             // get error info for maintenance support
             var text = CreateErrorLogContents(exception, httpContext);
+            var loggedTime = DateTime.UtcNow;
 
             // log error info (to file on HD)
-            LogError(text);
+            LogError(text, loggedTime);
 
             // create user-friendly error message in browser
-            var errorMessage = SetErrorMessage(httpContext.TraceIdentifier);
+            var errorMessage = SetErrorMessage(httpContext.TraceIdentifier, loggedTime);
             httpContext.Features.Set<IError>(errorMessage);
 
             // Return false to continue with the default behavior
@@ -53,10 +51,10 @@ namespace SYC.App.Middleware
             return new string[] { errorMessage, stackTrace!, id, statusCode.ToString(), startDate.ToString(), duration.Seconds.ToString(), path };
         }
 
-        private void LogError(IEnumerable<string> text)
+        private void LogError(IEnumerable<string> text, DateTime time)
         {
             // create fileName with logging date in naming to save
-            var fileName = $"Error_Log[{DateTime.UtcNow.ToString("yyyy-MM-dd-HH-mm")}].txt";
+            var fileName = $"Error_Log[{time.ToString("yyyy-MM-dd-HH-mm")}].txt";
 
             // create location path for document to save
             var docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
@@ -65,19 +63,21 @@ namespace SYC.App.Middleware
             File.WriteAllLinesAsync(Path.Combine(docPath, fileName), text);
         }
 
-        private ErrorDto SetErrorMessage(string reportId)
+        private ErrorDto SetErrorMessage(string reportId, DateTime time)
         {
             // create custom error message
             var title = "Internal Server Error";
 
             var line_1 = "The server was unable to complete your request. Please try again later.";
-            var line_2 = "If this problem persists, please contact support at info@dmvh.eu .";
-            var line_3 = $"Server logs contain details of this error with request ID: {reportId}.";
+            var line_2 = "If this problem persists, please contact support at support@dmvh.eu .";
+            var line_3 = $"Server logs contain details of this error:";
+            var line_4 = $"Time: {time.ToString("yyyy-MM-dd-HH-mm")}";
+            var line_5 = $"Request ID: {reportId}";
 
             return new ErrorDto
             {
                 Title = title,
-                Message = new [] {line_1, line_2, line_3 },
+                Message = new [] {line_1, line_2, line_3, line_4, line_5 },
             };
         }
     }

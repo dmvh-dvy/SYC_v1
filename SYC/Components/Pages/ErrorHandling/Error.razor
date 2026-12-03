@@ -1,0 +1,17 @@
+﻿@page "/Error"
+
+<div>
+
+        @if(ShouldRender())
+        {
+            <h1>@_errorTitle</h1>
+
+            @foreach (var item in _errorMessage!)
+            {
+                <div>
+                    <p>@item</p>
+                </div>
+            }
+        }
+   
+</div>

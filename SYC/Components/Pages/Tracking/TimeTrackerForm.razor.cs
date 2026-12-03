@@ -6,8 +6,8 @@ namespace SYC.App.Components.Pages.Tracking
 {
     public partial class TimeTrackerForm
     {
-        [Parameter] public EventCallback<TimeEntryManualDto> OnTimeEntrySubmit { get; set; }
-        [SupplyParameterFromForm] private TimeEntryManualDto? Model { get; set; }
+        [Parameter] public EventCallback<TimeEntryDto> OnTimeEntrySubmit { get; set; }
+        [SupplyParameterFromForm] private TimeEntryDto? Model { get; set; }
         [CascadingParameter] public EditContext? EditContext {  get; set; }
 
         protected async override Task OnInitializedAsync()
@@ -26,7 +26,7 @@ namespace SYC.App.Components.Pages.Tracking
 
         private async Task ResetTimeEntry()
         {
-            Model = new TimeEntryManualDto
+            Model = new TimeEntryDto
             {
                 WorkItem = string.Empty,
                 StartDate = DateTime.UtcNow,
