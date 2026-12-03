@@ -12,6 +12,10 @@ namespace SYC.App.Components.Pages.Tracking
         {
             _http.BaseAddress = new Uri("http://localhost:5039");
             _http.DefaultRequestHeaders.Add("Accept", "application/json");
+        }
+
+        protected async override Task OnParametersSetAsync()
+        {
             await GetAllTimeEntries();
         }
        
@@ -28,7 +32,6 @@ namespace SYC.App.Components.Pages.Tracking
         private async Task GetAllTimeEntries()
         {
             var response = await _http.GetAsync("Time/LoadAlls");
-
             response.EnsureSuccessStatusCode();
 
             _timeEntries = await response.Content.ReadFromJsonAsync<List<TimeEntryViewModel>>()

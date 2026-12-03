@@ -10,9 +10,9 @@ namespace SYC.App.Components
 
         private async Task OnNavigateAsync(NavigationContext context)
         {
-            if(context.Path == "error")
+            if (context.Path == "error")
             {
-                if(!Enumerable.Range(400, 599).Contains(HttpContext!.Response.StatusCode))
+                if (!Enumerable.Range(400, 599).Contains(HttpContext!.Response.StatusCode))
                 {
                     Nav.NavigateTo("/not-found");
                 }

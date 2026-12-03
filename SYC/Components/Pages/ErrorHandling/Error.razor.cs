@@ -12,7 +12,7 @@ namespace SYC.App.Components.Pages.ErrorHandling
 
         protected override void OnInitialized()
         {
-            if(Enumerable.Range(400,599).Contains(HttpContext!.Response.StatusCode))
+            if (ShouldRenderError())
             {
                 var error = HttpContext?.Features.GetRequiredFeature<IError>();
                 _errorTitle = error?.Title ?? string.Empty;
@@ -26,7 +26,12 @@ namespace SYC.App.Components.Pages.ErrorHandling
 
         protected override bool ShouldRender()
         {
-            return Enumerable.Range(400, 599).Contains(HttpContext!.Response.StatusCode);
+            return ShouldRenderError();
+        }
+
+        private bool ShouldRenderError()
+        {
+            return HttpContext is not null && Enumerable.Range(400, 599).Contains(HttpContext!.Response.StatusCode);
         }
     }
 }
