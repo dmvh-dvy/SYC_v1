@@ -2,7 +2,7 @@
 {
     // dto for manual time tracking
     // unique id is created in db
-    public class TimeEntryDto 
+    public sealed class TimeEntryDto 
     {
         public string? WorkItem { get; set; }
 

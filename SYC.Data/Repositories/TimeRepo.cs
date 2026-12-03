@@ -4,7 +4,7 @@ using SYC.Data.EF;
 
 namespace SYC.Data.Repositories
 {
-    public class TimeRepo(AppDbContext _db) : ITimeRepo
+    public sealed class TimeRepo(AppDbContext _db) : ITimeRepo
     {
         // get all time entries
         public async Task<IReadOnlyList<TimeEntry>> GetAllAsync()

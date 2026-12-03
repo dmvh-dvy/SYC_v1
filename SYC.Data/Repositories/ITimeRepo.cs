@@ -4,10 +4,10 @@ namespace SYC.Data.Repositories
 {
     public interface ITimeRepo
     {
-        Task CreateAsync(TimeEntry entity);
         Task<IReadOnlyList<TimeEntry>> GetAllAsync();
         Task<TimeEntry> GetAsync(Guid id);
-        Task SaveAsync();
+        Task CreateAsync(TimeEntry entity);
         Task UpdateAsync(TimeEntry entity);
+        Task SaveAsync();
     }
 }

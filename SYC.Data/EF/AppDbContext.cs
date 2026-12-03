@@ -6,7 +6,7 @@ namespace SYC.Data.EF
 {
     public class AppDbContext(DbContextOptions<AppDbContext> options, IConfiguration configuration) : DbContext(options)
     {
-        public DbSet<TimeEntry> TimeEntries { get; set; }
+        internal DbSet<TimeEntry> TimeEntries { get; set; }
 
         /// <summary>
         /// Override this methode for further configuration of how models are created

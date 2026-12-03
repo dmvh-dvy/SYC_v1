@@ -5,7 +5,7 @@
     /// </summary>
     /// More info about DateTime:
     // https://learn.microsoft.com/en-us/dotnet/standard/datetime/choosing-between-datetime
-    public class TimeEntry : _baseModel 
+    public sealed class TimeEntry : _baseModel 
     {
         public string WorkItem { get; set; } = string.Empty;
 

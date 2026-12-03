@@ -5,7 +5,7 @@ using SYC.Data.ViewModels;
 
 namespace SYC.Data.Services
 {
-    public class TimeService(ITimeRepo _repo) : ITimeService
+    public sealed class TimeService(ITimeRepo _repo) : ITimeService
     {
         // get all time registries for presentation overview
         public async Task<IReadOnlyList<TimeEntryViewModel>> GetTimeEntriesAsync()

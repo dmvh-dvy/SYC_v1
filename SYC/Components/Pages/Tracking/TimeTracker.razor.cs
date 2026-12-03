@@ -31,7 +31,7 @@ namespace SYC.App.Components.Pages.Tracking
 
         private async Task GetAllTimeEntries()
         {
-            var response = await _http.GetAsync("Time/LoadAlls");
+            var response = await _http.GetAsync("Time/LoadAll");
             response.EnsureSuccessStatusCode();
 
             _timeEntries = await response.Content.ReadFromJsonAsync<List<TimeEntryViewModel>>()
