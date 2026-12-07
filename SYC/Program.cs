@@ -36,6 +36,8 @@ using (var scope = app.Services.CreateScope())
     scope.Dispose();
 }
 
+app.UseRouting();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);

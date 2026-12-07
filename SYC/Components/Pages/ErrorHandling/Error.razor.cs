@@ -14,7 +14,7 @@ namespace SYC.App.Components.Pages.ErrorHandling
         {
             if (ShouldRenderError())
             {
-                var error = HttpContext?.Features.GetRequiredFeature<IError>();
+                var error = HttpContext!.Features.GetRequiredFeature<IError>();
                 _errorTitle = error?.Title ?? string.Empty;
 
                 if (error?.Message?.Length > 0)
